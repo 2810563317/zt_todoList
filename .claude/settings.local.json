@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm -v)",
+      "Bash(command -v nvm)",
+      "Bash([ -f \"$HOME/.nvm/nvm.sh\" ])",
+      "Bash(brew list *)",
+      "Bash(cp -r tmp-vite/public .)",
+      "Bash(cp -r tmp-vite/src .)",
+      "Bash(open *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git rm *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git reset *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)"
+    ]
+  }
+}
