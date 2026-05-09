@@ -3,11 +3,8 @@
 body {
   font-family: 'Noto Sans SC', sans-serif;
   min-height: 100vh;
-  background: #fdf6ec;
-  background-image:
-    radial-gradient(circle, #e8dcc8 0.8px, transparent 0.8px);
-  background-size: 24px 24px;
+  background: #e8f0e6;
   display: flex;
   justify-content: center;
-  padding: 32px 16px 60px;
+  padding: 40px 16px 60px;
 }

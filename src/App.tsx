@@ -62,43 +62,34 @@ export default function App() {
   };
 
   return (
-    <>
-      <div className="corner-deco tl">🌸</div>
-      <div className="corner-deco br">🌿</div>
+    <div className="app">
+      <div className="hero">
+        <h1 className="hero-title">待办清单</h1>
+        <div className="hero-date">{formatDate()}</div>
+      </div>
 
-      <div className="app">
-        <div className="washi" />
-        <h1 className="title">My Bujo</h1>
-        <div className="date-line">{formatDate()}</div>
-
+      <div className="card">
         <div className="input-bar">
-          <div className="input-row">
-            <span className="pen-icon">✎</span>
-            <input
-              ref={inputRef}
-              value={inputValue}
-              onChange={e => setInputValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              type="text"
-              placeholder="写点什么吧..."
-              autoFocus
-            />
-          </div>
-          <div className="input-actions">
-            <button className="btn-add" onClick={handleAdd}>记下</button>
-            <button
-              className={`btn-decompose ${loading ? 'is-loading' : ''}`}
-              onClick={handleDecompose}
-              disabled={loading}
-            >
-              {loading ? '思考中...' : '✨ 拆解'}
-            </button>
-          </div>
+          <input
+            ref={inputRef}
+            value={inputValue}
+            onChange={e => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            type="text"
+            placeholder="写点什么吧..."
+            autoFocus
+          />
+          <button className="btn-add" onClick={handleAdd}>记下</button>
+          <button
+            className={`btn-decompose ${loading ? 'is-loading' : ''}`}
+            onClick={handleDecompose}
+            disabled={loading}
+          >
+            {loading ? '思考中...' : '拆解'}
+          </button>
         </div>
 
         {toast && <div className="toast">{toast}</div>}
-
-        <div className="sticker-row">☕ 📖 🌈 ✨ 🧸</div>
 
         <div className="filters">
           {FILTERS.map(f => (
@@ -115,11 +106,11 @@ export default function App() {
         <div className="stats">
           <span>{activeCount} 件待做 · {doneCount} 件完成</span>
           {doneCount > 0 && (
-            <button className="clear-btn" onClick={clearDone}>清掉完成的 ✄</button>
+            <button className="clear-btn" onClick={clearDone}>清掉完成的</button>
           )}
         </div>
 
-        <div className="divider">· · · ✿ · · ·</div>
+        <div className="divider">· · · · · ·</div>
 
         <ul className="todo-list">
           {filtered.length === 0 ? (
@@ -135,6 +126,6 @@ export default function App() {
           )}
         </ul>
       </div>
-    </>
+    </div>
   );
 }
